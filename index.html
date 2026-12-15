@@ -1,208 +1,77 @@
 <!doctype html>
 <html lang="en">
 <head>
-<meta charset="utf-8">
-<meta name="viewport" content="width=device-width,initial-scale=1">
-<meta name="theme-color" content="#101426">
-<title>Moon & Lune — A Year Written in Starlight</title>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="theme-color" content="#0b1020">
+<title>Moon & Lune — The Clockwork Sea</title>
 <style>
-:root{--ink:#f7f0f5;--muted:#c9bfd0;--gold:#f5d99b;--rose:#e8b9d0;--night:#0b1020;--panel:#151a2dcc}
-*{box-sizing:border-box}html{scroll-behavior:smooth}body{margin:0;background:var(--night);color:var(--ink);font:17px/1.8 Georgia,serif;min-height:100vh}
-body:before{content:"";position:fixed;inset:0;z-index:-2;background:radial-gradient(ellipse at 50% 10%,#39405f 0,transparent 55%),linear-gradient(160deg,#0a1020,#171326 60%,#0b1020)}
-#backdrop{position:fixed;inset:0;z-index:-1;background-size:cover;background-position:center;opacity:.27;transition:background-image .7s ease,opacity .7s ease}
-#backdrop:after{content:"";position:absolute;inset:0;background:linear-gradient(90deg,#090d1bdc,#090d1b55 50%,#090d1bdc),linear-gradient(0deg,#0b1020 0,transparent 65%)}
-main{width:min(850px,100%);margin:auto;padding:9vh 24px 110px;min-height:100vh;display:flex;flex-direction:column;justify-content:center}
+:root{--ink:#f7f0f5;--muted:#c9bfd0;--gold:#f5d99b;--rose:#e8b9d0;--night:#0b1020}
+*{box-sizing:border-box}html{scroll-behavior:smooth}body{margin:0;background:var(--night);color:var(--ink);font:17px/1.85 Georgia,serif;min-height:100vh}
+body:before{content:"";position:fixed;inset:0;z-index:-3;background:radial-gradient(ellipse at 50% 10%,#39405f 0,transparent 55%),linear-gradient(160deg,#0a1020,#171326 60%,#0b1020)}
+#backdrop{position:fixed;inset:0;z-index:-2;background-size:cover;background-position:center;opacity:.31;transition:background-image .9s ease,opacity .9s ease}
+#backdrop:after{content:"";position:absolute;inset:0;background:linear-gradient(90deg,#090d1be8,#090d1b65 50%,#090d1be8),linear-gradient(0deg,#0b1020 0,transparent 70%)}
+#stardust{position:fixed;inset:0;z-index:-1;pointer-events:none;opacity:.45;background-image:radial-gradient(1px 1px at 8% 17%,#fff 99%,transparent),radial-gradient(1px 1px at 77% 13%,#f5d99b 99%,transparent),radial-gradient(2px 2px at 92% 39%,#fff 99%,transparent),radial-gradient(1px 1px at 22% 72%,#e8b9d0 99%,transparent),radial-gradient(1px 1px at 63% 83%,#fff 99%,transparent);background-size:370px 310px;animation:drift 35s linear infinite}
+main{width:min(880px,100%);margin:auto;padding:9vh 24px 130px;min-height:100vh;display:flex;flex-direction:column;justify-content:center}
 .kicker{font:11px/1.5 system-ui,sans-serif;letter-spacing:.3em;text-transform:uppercase;color:var(--gold)}
-h1{font-size:clamp(38px,7vw,76px);font-weight:400;line-height:1.08;margin:16px 0 24px;text-shadow:0 5px 35px #0008}
-#scene{animation:rise .8s ease;min-height:300px}.copy{max-width:720px;color:#f1eaf1}.copy p{margin:0 0 1.25em}.dialogue{border-left:2px solid var(--rose);padding-left:19px;color:#fff}.muted{color:var(--muted)}
-.actions{display:flex;justify-content:space-between;align-items:center;gap:14px;flex-wrap:wrap;margin-top:32px}
-button{font:13px system-ui,sans-serif;letter-spacing:.06em;color:white;background:#ffffff10;border:1px solid #d9c8dd88;border-radius:30px;padding:13px 23px;cursor:pointer;transition:.2s}
+h1{font-size:clamp(38px,7vw,78px);font-weight:400;line-height:1.08;margin:16px 0 27px;text-shadow:0 5px 35px #0008;text-wrap:balance}
+#scene{min-height:300px;animation:rise .85s ease}#scene:before{content:"✧";display:block;text-align:center;color:var(--gold);font-size:24px;margin-bottom:10px;text-shadow:0 0 22px var(--gold)}
+.copy{max-width:740px;color:#f1eaf1;margin:auto}.copy p{margin:0 0 1.35em}.dialogue{border-left:2px solid var(--rose);padding-left:20px;color:#fff}.muted{color:var(--muted)}
+.copy:after{content:"✦  ·  ✧  ·  ✦";display:block;text-align:center;color:var(--rose);letter-spacing:.35em;font-size:13px;margin:34px 0 0;opacity:.8}
+.actions{display:flex;justify-content:space-between;align-items:center;gap:14px;flex-wrap:wrap;margin-top:35px}
+button{font:13px system-ui,sans-serif;letter-spacing:.05em;color:white;background:#ffffff10;border:1px solid #d9c8dd88;border-radius:30px;padding:13px 23px;cursor:pointer;transition:.25s}
 button:hover{background:#ffffff24;border-color:var(--gold)}button:focus-visible,input:focus-visible{outline:2px solid var(--gold);outline-offset:3px}
-#next{background:#f2d9b9;color:#211a2b;border-color:transparent;font-weight:600}
+#next,#startButton,#openLetter{background:#f2d9b9;color:#211a2b;border:0;font-weight:600}
 .progress{font:12px system-ui,sans-serif;color:var(--muted)}
-#music{position:fixed;z-index:8;right:16px;bottom:16px;width:min(310px,calc(100% - 32px));background:linear-gradient(145deg,#171b34f2,#101426f2);border:1px solid #e9d6f05a;border-radius:18px;padding:13px 15px;box-shadow:0 12px 45px #0009,0 0 24px #c9a7e51a;font:12px/1.5 system-ui,sans-serif;backdrop-filter:blur(14px);transition:transform .35s ease,opacity .35s ease}
-#music.minimized{width:auto;padding:0;border-radius:999px;transform:translateY(0)}
-#music.minimized .music-content{display:none}
-#music.minimized #musicToggle{padding:10px 15px;border:0;background:transparent;color:var(--gold)}
-.music-head{display:flex;justify-content:space-between;align-items:center;gap:10px;margin-bottom:8px;color:#fff}.music-head strong{letter-spacing:.12em;text-transform:uppercase;font-size:10px;color:var(--gold)}
-.music-controls{display:flex;align-items:center;gap:10px}.music-controls button{padding:7px 13px;font-size:11px}.music-controls input[type=range]{flex:1;min-width:90px;accent-color:var(--rose)}
-#musicToggle{display:block;margin-left:auto;padding:4px 9px;font-size:10px;border-color:#e9d6f055;color:#f5d99b}
-.hint{font-size:10px;color:#bdb4c5;margin-top:6px}
-#stardust{position:fixed;inset:0;z-index:-1;pointer-events:none;opacity:.5;background-image:radial-gradient(1px 1px at 8% 17%,#fff 99%,transparent),radial-gradient(1px 1px at 77% 13%,#f5d99b 99%,transparent),radial-gradient(2px 2px at 92% 39%,#fff 99%,transparent),radial-gradient(1px 1px at 22% 72%,#e8b9d0 99%,transparent),radial-gradient(1px 1px at 63% 83%,#fff 99%,transparent),radial-gradient(2px 2px at 44% 32%,#fff 99%,transparent);background-size:370px 310px;animation:drift 35s linear infinite}
-.ornament{color:#e8c9e4;text-align:center;letter-spacing:.8em;font-size:13px;opacity:.75;margin:0 auto 24px;text-shadow:0 0 18px #e8b9d0}
-#scene:before{content:"✧";display:block;text-align:center;color:#f5d99b;font-size:24px;opacity:.8;margin-bottom:8px;text-shadow:0 0 22px #f5d99b}
-#scene h1{text-wrap:balance}
-.copy{position:relative}
-.copy:after{content:"✦  ·  ✧  ·  ✦";display:block;text-align:center;color:#e8b9d0;letter-spacing:.35em;font-size:13px;margin:30px 0 0;opacity:.8}
-/* Soften the story underneath the opening title card. */
-body.start-screen-active #backdrop,
-body.start-screen-active #stardust,
-body.start-screen-active main{
- filter:blur(7px);
- transform:scale(1.015);
- transition:filter 1s ease,transform 1s ease;
-}
-body.start-screen-active main{pointer-events:none}
-#startScreen{backdrop-filter:blur(5px);-webkit-backdrop-filter:blur(5px)}
-#startScreen{position:fixed;inset:0;z-index:12;display:flex;align-items:center;justify-content:center;text-align:center;padding:28px;background:radial-gradient(ellipse at 50% 38%,#30304ddd 0,#111426f5 58%,#080a16 100%);transition:opacity 1s ease,visibility 1s ease}
+#startScreen{position:fixed;inset:0;z-index:12;display:flex;align-items:center;justify-content:center;text-align:center;padding:28px;background:radial-gradient(ellipse at 50% 38%,#30304df0 0,#111426f7 58%,#080a16 100%);transition:opacity 1s ease,visibility 1s ease}
 #startScreen.dismissed{opacity:0;visibility:hidden;pointer-events:none}
-.start-inner{width:min(680px,100%);animation:rise 1.2s ease}
-.start-mark{font-size:clamp(42px,8vw,68px);color:var(--gold);text-shadow:0 0 35px #f5d99b88;margin-bottom:18px;animation:glow 4s ease-in-out infinite}
-.start-inner h1{font-size:clamp(38px,7vw,70px);margin:14px 0 18px}
-.start-subtitle{color:#d6cbdc;max-width:500px;margin:0 auto 28px}
-#startButton{background:#f2d9b9;color:#211a2b;border:0;font-weight:600;padding:15px 30px}
-.start-note{font:11px/1.6 system-ui,sans-serif;color:#bdb4c5;margin-top:16px}
-#cutscene{position:fixed;inset:0;z-index:10;display:none;align-items:center;justify-content:center;text-align:center;padding:28px;background:radial-gradient(ellipse at center,#20213bdc,#080a16 78%);opacity:0;transition:opacity 1.2s ease}
-#cutscene.active{display:flex;opacity:1}
-#cutscene .cutscene-inner{max-width:650px;animation:rise 1.5s ease}
-#cutscene .cutscene-mark{font-size:42px;color:var(--gold);text-shadow:0 0 35px #f5d99b88;margin-bottom:24px}
-#cutscene h2{font-size:clamp(27px,5vw,48px);font-weight:400;line-height:1.2;margin:0 0 18px}
-#cutscene p{color:#d6cbdc;font-size:16px}
-#cutscene button{margin-top:24px;background:#f2d9b9;color:#211a2b;border:0}
-.letter-wrap{opacity:0;transform:translateY(22px);transition:opacity 1.4s ease,transform 1.4s ease}
-.letter-wrap.revealed{opacity:1;transform:none}
-.letter-heading{opacity:0;transition:opacity 1s ease .3s}
-.letter-heading.revealed{opacity:1}
-@keyframes drift{to{background-position:370px 310px}}
-@keyframes glow{50%{text-shadow:0 0 25px #f5d99b,0 0 50px #e8b9d0}}
-
-.letter-wrap{background:#f6eee8;color:#362b39;padding:clamp(25px,6vw,58px);border-radius:4px;box-shadow:0 24px 90px #0009;line-height:1.9}
-.letter-wrap h2{font-size:clamp(27px,4vw,38px);font-weight:400;margin:0 0 25px;color:#684a60}
-.letter-wrap p{margin:0 0 1.25em}.letter-wrap .sign{margin-top:32px;font-style:italic}.letter-wrap .ps{font:12px/1.6 system-ui;color:#81747e;margin-top:30px}
-.heart{font-size:48px;color:#d68cae;margin:20px 0;animation:pulse 3s infinite}
-body.letter-mode #backdrop{opacity:.1}
-@keyframes rise{from{opacity:0;transform:translateY(15px)}to{opacity:1;transform:none}}@keyframes pulse{50%{opacity:.5;transform:scale(.92)}}
-@media(max-width:600px){main{padding-top:7vh;padding-bottom:170px}#scene{min-height:250px}#music{bottom:8px;right:8px;width:calc(100% - 16px)}}
+.start-inner{width:min(690px,100%);animation:rise 1.2s ease}.start-mark{font-size:clamp(42px,8vw,68px);color:var(--gold);text-shadow:0 0 35px #f5d99b88;margin-bottom:18px;animation:glow 4s ease-in-out infinite}
+.start-inner h1{font-size:clamp(38px,7vw,70px);margin:14px 0 18px}.start-subtitle{color:#d6cbdc;max-width:520px;margin:0 auto 28px}.start-note{font:11px/1.6 system-ui,sans-serif;color:#bdb4c5;margin-top:16px}
+body.start-screen-active main,body.start-screen-active #backdrop,body.start-screen-active #stardust{filter:blur(7px);transform:scale(1.015);transition:filter 1s ease,transform 1s ease}body.start-screen-active main{pointer-events:none}
+#music{position:fixed;z-index:8;right:16px;bottom:16px;width:min(340px,calc(100% - 32px));background:linear-gradient(145deg,#171b34f2,#101426f2);border:1px solid #e9d6f05a;border-radius:18px;padding:13px 15px;box-shadow:0 12px 45px #0009;font:12px/1.5 system-ui,sans-serif;backdrop-filter:blur(14px);transition:width .3s ease}
+#music.minimized{width:auto;padding:0;border-radius:999px}#music.minimized .music-content{display:none}#music.minimized #musicToggle{padding:11px 16px;border:0;background:transparent;color:var(--gold)}
+.music-head{display:flex;justify-content:space-between;align-items:center;gap:10px;margin-bottom:8px;color:#fff}.music-head strong{letter-spacing:.12em;text-transform:uppercase;font-size:10px;color:var(--gold)}
+.music-controls{display:flex;align-items:center;gap:9px;flex-wrap:wrap}.music-controls button{padding:7px 12px;font-size:11px}.music-controls input[type=range]{width:90px;accent-color:var(--rose)}
+#musicToggle{display:block;margin-left:auto;padding:4px 9px;font-size:10px;border-color:#e9d6f055;color:var(--gold)}
+#spotifyUrl{width:100%;margin-top:9px;background:#ffffff0c;border:1px solid #ffffff30;border-radius:8px;padding:8px;color:white;font:11px system-ui}
+#spotifyFrame{width:100%;height:80px;border:0;border-radius:10px;margin-top:8px;display:none}
+#fileInput{display:none}.hint{font-size:10px;color:#bdb4c5;margin-top:6px}
+#cutscene{position:fixed;inset:0;z-index:10;display:none;align-items:center;justify-content:center;text-align:center;padding:28px;background:radial-gradient(ellipse at center,#20213bf2,#080a16 78%);opacity:0;transition:opacity 1s ease}
+#cutscene.active{display:flex;opacity:1}#cutscene .cutscene-inner{max-width:650px;animation:rise 1.3s ease}#cutscene .cutscene-mark{font-size:42px;color:var(--gold);margin-bottom:24px;text-shadow:0 0 35px #f5d99b88}
+#cutscene h2{font-size:clamp(27px,5vw,48px);font-weight:400;line-height:1.2;margin:0 0 18px}#cutscene p{color:#d6cbdc}
+.letter-wrap{background:#f7efe9;color:#382d39;padding:clamp(26px,6vw,60px);border-radius:5px;box-shadow:0 25px 90px #000a;line-height:1.95;max-width:790px;margin:0 auto}
+.letter-wrap h2{font-size:clamp(28px,4vw,40px);font-weight:400;margin:0 0 25px;color:#684a60}.letter-wrap p{margin:0 0 1.3em}.letter-wrap .sign{margin-top:34px;font-style:italic}.letter-wrap .ps{font:12px/1.7 system-ui;color:#81747e;margin-top:30px}
+.letter-heading,.letter-wrap{opacity:0;transform:translateY(18px);transition:opacity 1.2s ease,transform 1.2s ease}.revealed{opacity:1;transform:none}
+body.letter-mode #backdrop{opacity:.1}.heart{font-size:48px;color:#d68cae;margin:20px 0;animation:pulse 3s infinite}
+@keyframes rise{from{opacity:0;transform:translateY(16px)}to{opacity:1;transform:none}}@keyframes drift{to{background-position:370px 310px}}@keyframes glow{50%{text-shadow:0 0 25px #f5d99b,0 0 50px #e8b9d0}}@keyframes pulse{50%{opacity:.5;transform:scale(.92)}}
+@media(max-width:600px){main{padding:7vh 20px 185px}#scene{min-height:250px}#music{bottom:8px;right:8px;width:calc(100% - 16px)}#music.minimized{width:auto}}
 @media(prefers-reduced-motion:reduce){*,*:before,*:after{animation:none!important;scroll-behavior:auto!important;transition:none!important}}
 </style>
 </head>
 <body>
-<div id="backdrop" aria-hidden="true"></div>
-<div id="stardust" aria-hidden="true"></div>
-<div id="startScreen" role="dialog" aria-modal="true" aria-labelledby="startTitle">
- <div class="start-inner">
-  <div class="start-mark">✧ ☾ ✧</div>
-  <div class="kicker">A little world made for you</div>
-  <h1 id="startTitle">Moon & Lune</h1>
-  <p class="start-subtitle">A Year Written in Starlight<br><span class="muted">Our story, our memories, and everything still waiting ahead.</span></p>
-  <button type="button" id="startButton">Begin our story ♡</button>
-  <p class="start-note">Best experienced with sound on.</p>
- </div>
-</div>
-<main>
- <section id="scene" aria-live="polite"></section>
- <div class="actions"><span class="progress" id="progress"></span><button id="next" type="button">Begin our story →</button></div>
-</main>
-<aside id="music" aria-label="Background music controls">
- <button type="button" id="musicToggle" aria-expanded="true" aria-controls="musicContent">Hide music −</button>
- <div class="music-content" id="musicContent">
-  <div class="music-head"><strong>✦ Our little soundtrack</strong><span id="volumeLabel">20% volume</span></div>
-  <div class="music-controls">
-   <button type="button" id="playBtn">Play music</button>
-   <label for="volume" class="hint">Volume</label><input id="volume" type="range" min="0" max="1" step=".01" value=".2" aria-label="Music volume">
-  </div>
-  <div class="hint">A little music for our story ♡</div>
- </div>
- <audio id="audio" src="assets/music/background.mp3" loop preload="none"></audio>
-</aside>
-<div id="cutscene" role="dialog" aria-modal="true" aria-labelledby="cutsceneTitle">
- <div class="cutscene-inner">
-  <div class="cutscene-mark">✧ ☾ ✧</div>
-  <div class="kicker">Beyond the last page</div>
-  <h2 id="cutsceneTitle">The story can wait a moment.</h2>
-  <p>There is one more thing I wanted you to see.<br>Not as Moon the mage… but as me.</p>
-  <button type="button" id="openLetter">Open my letter ♡</button>
- </div>
-</div>
+<div id="backdrop" aria-hidden="true"></div><div id="stardust" aria-hidden="true"></div>
+<div id="startScreen" role="dialog" aria-modal="true" aria-labelledby="startTitle"><div class="start-inner"><div class="start-mark">✧ ☾ ✧</div><div class="kicker">A new tale for my favorite person</div><h1 id="startTitle">The Clockwork Sea</h1><p class="start-subtitle">A story of lost minutes, impossible maps, and two people finding their way through the stars.</p><button type="button" id="startButton">Begin our story ♡</button><p class="start-note">Best experienced with sound on.</p></div></div>
+<main><section id="scene" aria-live="polite"></section><div class="actions"><span class="progress" id="progress"></span><button id="next" type="button">Turn the first page →</button></div></main>
+<aside id="music" aria-label="Background music controls"><button type="button" id="musicToggle" aria-expanded="true" aria-controls="musicContent">Hide music −</button><div class="music-content" id="musicContent"><div class="music-head"><strong>✦ Our little soundtrack</strong><span id="volumeLabel">20% volume</span></div><div class="music-controls"><button type="button" id="playBtn">Play music</button><button type="button" id="uploadBtn">Upload song</button><label class="hint" for="volume">Volume</label><input id="volume" type="range" min="0" max="1" step=".01" value=".2"></div><input id="fileInput" type="file" accept="audio/*"><input id="spotifyUrl" type="url" placeholder="Paste a Spotify link and press Enter" aria-label="Spotify link"><iframe id="spotifyFrame" title="Spotify embedded player" allow="autoplay; clipboard-write; encrypted-media; fullscreen; picture-in-picture" loading="lazy"></iframe><div class="hint">Local uploads play on this device only. Spotify has its own volume control.</div></div><audio id="audio" src="assets/music/background.mp3" loop preload="none"></audio></aside>
+<div id="cutscene" role="dialog" aria-modal="true" aria-labelledby="cutsceneTitle"><div class="cutscene-inner"><div class="cutscene-mark">✧ ☾ ✧</div><div class="kicker">Beyond the final chapter</div><h2 id="cutsceneTitle">There is one more thing.</h2><p>The adventure belongs to Moon and Lune.<br>The next words are from me, to you.</p><button type="button" id="openLetter">Open my letter ♡</button></div></div>
 <script>
-const scenes=[
- {tag:"For my Lune · One year",title:"A Year Written in Starlight",image:"https://images.unsplash.com/photo-1475274047050-1d0c0975c63e?auto=format&fit=crop&w=1800&q=85",body:`<p class="muted">Somewhere between two distant skies, a little light kept finding its way home.</p><p>This is a story about Moon and Lune: two souls from different corners of the same enchanted world, and the strange, beautiful magic of choosing each other.</p><p>For you, my love. Happy first anniversary. ♡</p>`,button:"Turn the first page →"},
- {tag:"Chapter I · The Astral Academy",title:"The boy who followed the moon",image:"https://images.unsplash.com/photo-1556621595-6dd9502e265e?auto=format&fit=crop&w=1800&q=85",body:`<p>Moon was an apprentice mage who spent his evenings mapping constellations. He knew the names of a thousand stars, but none of them had ever made him feel less alone.</p><p>Then, one night, a message appeared in the margin of his spellbook. It was written in silver ink, signed by a girl named Lune.</p><p class="dialogue">Lune: You drew the northern sky upside down.<br>Moon: I was testing whether the stars would notice.<br>Lune: And did they?<br>Moon: One did. Apparently, she's quite observant.</p><p>That was how their little universe began: with a correction, a laugh, and a conversation neither wanted to end.</p>`},
- {tag:"Chapter II · The Starlit Forest",title:"A thousand little constellations",image:"https://images.unsplash.com/photo-1771749607076-b6c940404f73?auto=format&fit=crop&w=1800&q=85",body:`<p>They began meeting in a forest that existed between worlds. Fireflies drifted like tiny lanterns, and the trees remembered every promise spoken beneath their branches.</p><p>They traded stories, songs, silly jokes, and the small details that made up their days. Lune taught Moon that magic did not always arrive as a grand spell. Sometimes it was simply staying a little longer.</p><p class="dialogue">Moon: If I could, I'd make a portal so we wouldn't have to say goodnight from opposite sides of the sky.<br>Lune: Then make one someday.<br>Moon: I will. But until then, I'll keep finding my way back here.</p><p>And so the forest became their place: a little world built from ordinary moments that somehow felt enchanted.</p>`},
- {tag:"Chapter III · The Glass Sea",title:"When distance became a spell",image:"https://images.unsplash.com/photo-1762859226504-764c76ac4af9?auto=format&fit=crop&w=1800&q=85",body:`<p>But even magic had limits. The sea between their kingdoms grew wider. Some days the messages arrived late; some nights the stars were hidden by clouds. They missed chances, misunderstood silences, and learned that love could be real while still needing care.</p><p>Moon sometimes thought that meaning well was enough. Lune needed him to understand that promises had to become actions: a plan made, a question asked, a little time protected for them.</p><p class="dialogue">Lune: I don't need every day to be perfect. I just want to feel that we're building something together.<br>Moon: I hear you. I don't want you carrying that hope alone.</p><p>He could not command the sea to disappear. He could learn to cross it, one deliberate step at a time.</p>`},
- {tag:"Chapter IV · The Lost Kingdom",title:"The night the stars went quiet",image:"https://images.unsplash.com/photo-1759434225857-dd9fff297730?auto=format&fit=crop&w=1800&q=85",body:`<p>A dark enchantment swept across the forest. Their paths split, their familiar meeting place faded, and for a while neither could find the other among the endless roads.</p><p>Moon kept the old map folded close. Lune carried a small star in a glass charm. They each wondered whether the other still remembered the way.</p><p>Time passed. They grew. They learned that missing someone was not the same as knowing how to love them well. And still, somewhere beneath all the distance, the little light remained.</p>`},
- {tag:"Chapter V · The Lantern Festival",title:"Two paths, one light",image:"https://images.unsplash.com/photo-1757944075647-2498be56bb62?auto=format&fit=crop&w=1800&q=85",body:`<p>At the edge of a quiet town, a festival filled the evening sky with floating lanterns. Moon had come to leave a wish among them. Lune had come carrying the star in her glass charm.</p><p>They saw each other across the crowd. No spell brought them together. No prophecy demanded it. They simply took a step, then another, until the distance was only a few feet.</p><p class="dialogue">Moon: I kept thinking I'd recognize you anywhere.<br>Lune: And?<br>Moon: I was right. Even with a thousand lanterns in the sky, I'd know your light.</p><p>They did not pretend the hard parts had never happened. They chose to meet each other honestly, and to make the next chapter with more than wishes.</p>`},
- {tag:"Epilogue · The road ahead",title:"A future we get to write",image:"https://images.unsplash.com/photo-1564468669669-39ccc160a8fa?auto=format&fit=crop&w=1800&q=85",body:`<p>Their story did not end at the festival. There were still new spells to learn, new places to visit, and ordinary days waiting to be made special.</p><p>Somewhere ahead was a road beneath a gold-pink sunset. Two helmets rested side by side. There would be games to play, victories to celebrate, plans to make, and quiet moments when simply being together was enough.</p><p>They could not see every detail of the future. But they could keep choosing the direction together.</p><div class="heart">♡</div><p class="muted">And now, my Lune, the story gives way to something real.</p>`,button:"Read the letter I wrote for you ♡"},
- {tag:"The final page · From Moon to Lune",title:"My letter to you",image:"https://images.unsplash.com/photo-1470252649378-9c29740c9fa8?auto=format&fit=crop&w=1800&q=85",letter:true}
-];
+const scenes=[{"tag":"A new chapter · For my Lune","title":"The Clockwork Sea","image":"https://images.unsplash.com/photo-1519608487953-e999c86e7455?auto=format&fit=crop&w=1800&q=85","body":"<p class=\"muted\">There are places the maps refuse to remember, and promises the tides refuse to forget.</p><p>Beyond the edge of the known kingdoms, an ocean turns beneath a sky full of slow-moving stars. Sailors call it the Clockwork Sea, because every midnight its waters rewind by one minute—and every dawn, one lost memory washes ashore.</p><p>This is the tale of Moon, a keeper of impossible maps, and Lune, the stranger whose name was written on a compass that had been broken for a hundred years.</p><p>For you, my Lune. May this little story be another place we can visit together. ♡</p>"},{"tag":"Chapter I · The mapmaker's tower","title":"A message from nowhere","image":"https://images.unsplash.com/photo-1518709268805-4e9042af9f23?auto=format&fit=crop&w=1800&q=85","body":"<p>Moon lived at the top of a crooked tower overlooking the harbor of Asterfall. His work was simple, at least in theory: draw maps of places that did not exist yet. He charted roads that appeared only in dreams, islands that surfaced once every seven years, and forests that moved whenever someone told a lie.</p><p>One rainy evening, a small brass compass fell through his chimney. It landed open on his desk. Its needle spun wildly, then stopped—not pointing north, but toward a name engraved beneath the glass.</p><p class=\"dialogue\">LUNE.</p><p>A folded note was tucked beneath its lid: <em>“If you can read this, the sea has started turning again. Please find the lighthouse before the final bell.”</em></p><p>Moon had never heard of the lighthouse. But he knew the handwriting. It was the same silver script that had appeared in the margins of his maps for months, leaving corrections, questions, and tiny stars beside the places he liked best.</p>"},{"tag":"Chapter II · The harbor of lanterns","title":"The girl who knew the tide","image":"https://images.unsplash.com/photo-1500375592092-40eb2168fd21?auto=format&fit=crop&w=1800&q=85","body":"<p>At the harbor, Moon found a girl standing beneath a canopy of paper lanterns. She held a glass bottle with a tiny storm turning inside it. The rain seemed to fall around her without ever touching her coat.</p><p class=\"dialogue\">Moon: Are you Lune?<br>Lune: That depends. Are you the mapmaker who keeps drawing the moon on the wrong side of the mountains?<br>Moon: I was waiting for someone to notice.<br>Lune: I noticed three maps ago.</p><p>She smiled, and the compass in his hand finally grew still.</p><p>Lune explained that the Clockwork Sea had begun stealing minutes from the world. Soon, whole days would vanish. The only way to stop it was to reach the lighthouse at the center of the ocean and ring its bell before the last gear completed its turn.</p><p>Moon looked at the dark water, then at her. “Then we should leave before the tide changes.”</p>"},{"tag":"Chapter III · The paper forest","title":"A path made of little things","image":"https://images.unsplash.com/photo-1448375240586-882707db888b?auto=format&fit=crop&w=1800&q=85","body":"<p>Their ship could not sail until they found a wind that remembered where it came from. Lune led Moon inland, through a forest where every leaf was folded from old letters. When the breeze passed, the branches whispered words that had once been written but never sent.</p><p>They walked for hours. They spoke about the places they wanted to see, the food they would try, the games they would play when the journey was over. Sometimes they argued over directions. Sometimes they laughed so hard they forgot the forest was dangerous.</p><p class=\"dialogue\">Lune: You always draw the destination first.<br>Moon: Isn't that what maps are for?<br>Lune: Maybe. But the path matters too. You can't rush every beautiful thing just because you know where you want to end up.<br>Moon: Then show me how to draw the path properly.</p><p>She handed him a pencil made from a fallen star. Together, they drew a road between two tiny houses, with a lantern outside each one. The forest opened.</p>"},{"tag":"Chapter IV · The storm archive","title":"What the waves keep","image":"https://images.unsplash.com/photo-1500530855697-b586d89ba3ee?auto=format&fit=crop&w=1800&q=85","body":"<p>Beyond the forest waited an archive built on the back of a sleeping sea giant. Its shelves held every memory the ocean had ever taken: first greetings, unfinished songs, birthdays, apologies, and words people wished they had said sooner.</p><p>To pass, each traveler had to choose one memory to leave behind. Moon reached for a small glass sphere, but Lune stopped him.</p><p class=\"dialogue\">Lune: You don't have to erase something just because it hurts.<br>Moon: What if keeping it makes the next step harder?<br>Lune: Then carry it carefully. Learn from it. But don't let it decide every page that comes after.</p><p>Moon put the sphere back. Instead, he chose a blank page. He wanted room for memories they had not made yet.</p><p>The archive's great doors opened, and the storm outside softened into rain.</p>"},{"tag":"Chapter V · The midnight crossing","title":"A thousand stars to steer by","image":"https://images.unsplash.com/photo-1475274047050-1d0c0975c63e?auto=format&fit=crop&w=1800&q=85","body":"<p>Their little ship sailed into the Clockwork Sea. At midnight, the water began to turn backward. Waves climbed toward the sky; stars slipped beneath the surface like coins falling through glass.</p><p>Moon held the compass while Lune steered by the sound of the lighthouse bell, faint and distant. Every time the ship drifted off course, one of them called the other back. They were tired, soaked, and frightened—but they kept taking turns at the wheel.</p><p class=\"dialogue\">Moon: I can't see the shore anymore.<br>Lune: Then look at the compass.<br>Moon: It points to you.<br>Lune: No. It points where we're going. I'm just holding the map.</p><p>For the first time, Moon understood: the compass did not promise an easy journey. It only helped them choose a direction.</p>"},{"tag":"Chapter VI · The lighthouse at the end of time","title":"The bell that waited","image":"https://images.unsplash.com/photo-1490750967868-88aa4486c946?auto=format&fit=crop&w=1800&q=85","body":"<p>The lighthouse stood on a tiny island beneath a sky without a horizon. Inside, a staircase spiraled around a colossal clock. Its hands were almost touching. At the top hung a silver bell, quiet for the first time in a thousand years.</p><p>Moon climbed the final steps and found the bell rope tangled in the clockwork. Lune held the gears apart while he worked. The metal groaned. The whole tower trembled.</p><p class=\"dialogue\">Lune: Moon, hurry!<br>Moon: I need another moment!<br>Lune: Take it. I'm right here.</p><p>He freed the rope. Together, they pulled.</p><p>The bell rang once. The sound crossed the ocean, the paper forest, the harbor, and every little town that had lost a minute. The waves settled. The stars returned to their places. Somewhere far away, morning began again.</p>"},{"tag":"Epilogue · A shore we haven't seen","title":"The best maps are unfinished","image":"https://images.unsplash.com/photo-1470770841072-f978cf4d019e?auto=format&fit=crop&w=1800&q=85","body":"<p>When the ship reached shore, the world had not become perfect. There were still storms to prepare for, roads they had not walked, and maps with blank spaces waiting to be filled.</p><p>But the compass no longer pointed toward a warning. Its needle rested between Moon and Lune, then turned gently toward the sunrise.</p><p>They made plans for the days ahead: a little café near the water, a long ride along a road that curved around the hills, games played badly and joyfully, and a quiet place to watch the sunset without checking the time.</p><p>They knew the future would ask them to be patient, honest, and brave. They also knew they did not have to draw the whole map in one night.</p><p class=\"muted\">Somewhere, the Clockwork Sea kept turning. And somewhere beyond it, another adventure was already beginning.</p><div class=\"heart\">♡</div><p class=\"muted\">The tale ends here. What I want to say to you does not.</p>"},{"tag":"The final page · From Moon to Lune","title":"A letter beyond the story","image":"https://images.unsplash.com/photo-1470252649378-9c29740c9fa8?auto=format&fit=crop&w=1800&q=85","letter":true}];
 let index=0;
-const scene=document.getElementById("scene"),next=document.getElementById("next"),progress=document.getElementById("progress"),backdrop=document.getElementById("backdrop");
-function render(){const s=scenes[index];document.body.classList.toggle("letter-mode",!!s.letter);backdrop.style.backgroundImage="url('"+s.image+"')";scene.style.animation="none";void scene.offsetWidth;scene.style.animation="rise .8s ease";
- if(s.letter){scene.innerHTML=`<div class="kicker letter-heading" id="letterHeading">${s.tag}</div><h1 class="letter-heading" id="letterTitle">${s.title}</h1><article class="letter-wrap" id="letterWrap"><h2>To my Lune, happy one year. ♡</h2><p>My love,</p><p>One whole year. I still find it a little unreal that someone who started as a name on a screen became such an important part of my life. Even with all the distance between us, you've given me so many moments I want to keep: the laughter, the late conversations, the little updates about our days, and all the times you made an ordinary moment feel special.</p><p>I know I haven't always been the best at showing you how much you mean to me. There have been times I didn't take the initiative, didn't make plans, or let silence do the talking when I should have reached for you. I'm sorry for those moments. I don't want you to have to keep wondering whether I care. I want to show it more clearly, through the way I listen, the effort I make, and the promises I actually follow through on.</p><p>I want to do the things we've talked about and the things you've wanted us to experience together. I want us to play Valorant, celebrate our wins (and laugh at our questionable aim), and work toward the goals we dream about. I want to make memories outside a screen too: the motorcycle rides we've imagined, stopping somewhere to watch the sunset, and all those simple dates that become special just because we're there together.</p><p>I can't promise that every day will be easy or that I'll never make mistakes. I can promise that I want to keep learning how to love you better, keep making room for us, and keep choosing you with intention. I want to build a future where you don't just hear that you're important to me—you feel it in the way I show up.</p><p>Thank you for being my Lune, for sharing this year with me, and for giving me a place in your world. Whatever chapters are waiting for us, I hope we get to write them side by side.</p><p>Happy first anniversary, my love. I love you. Here's to our next chapter, and all the little adventures in between.</p><p class="sign">Always yours,<br>Moon ♡</p><p class="ps">P.S. Made this right after the first one and scrambled for pictures on pinterest for the background.</p></article>`;next.textContent="Read our story again ↺";next.onclick=()=>{index=0;render();};showLetterCutscene();}
- else{scene.innerHTML=`<div class="kicker">${s.tag}</div><h1>${s.title}</h1><div class="copy">${s.body}</div>`;next.textContent=s.button||"Continue →";next.onclick=advance;}
+const scene=document.getElementById("scene"),next=document.getElementById("next"),progress=document.getElementById("progress"),backdrop=document.getElementById("backdrop"),cutscene=document.getElementById("cutscene");
+function render(){const s=scenes[index];document.body.classList.toggle("letter-mode",!!s.letter);backdrop.style.backgroundImage="url('"+s.image+"')";scene.style.animation="none";void scene.offsetWidth;scene.style.animation="rise .85s ease";
+ if(s.letter){scene.innerHTML='<div class="kicker letter-heading" id="letterHeading">'+s.tag+'</div><h1 class="letter-heading" id="letterTitle">'+s.title+'</h1><article class="letter-wrap" id="letterWrap"><h2>To my Lune, happy monthsary. ♡</h2><p>My love,</p><p>Another month has found its way into our story. I wanted to give you something a little different this time: a whole world to wander through, with strange seas, little lanterns, and two characters who keep choosing to continue their journey.</p><p>Thank you for being part of my days, for the conversations and laughs we share, and for all the little moments that become memories. Even when life gets busy or the distance makes things difficult, I still look forward to the simple things with you: hearing about your day, sharing a song, playing together, and finding reasons to smile at the same time.</p><p>I know that a relationship is built in the everyday details, not only in big promises or special occasions. I want to keep making time for us, listening properly, and turning the things we talk about into plans we can actually look forward to. I want us to keep discovering new places, trying new things, and making memories that belong to us.</p><p>Someday, I hope this screen is no longer the only place we get to meet. I picture us taking those motorcycle rides we've talked about, finding a quiet spot to watch the sunset, getting food afterward, and laughing about absolutely nothing on the way home. Until then, I want to make the distance feel a little smaller in the ways I can.</p><p>I can't see every part of the future, but I would like to keep writing it with you—one honest conversation, one silly match, one planned date, and one ordinary day at a time.</p><p>Happy monthsary, my Lune. I hope this little story makes you smile. Thank you for being here and for letting me share another chapter with you.</p><p class="sign">With all my love,<br>Moon ♡</p><p class="ps">P.S. This website is a little time capsule. I'll keep adding new chapters for our monthsaries and anniversaries, so there's always another page waiting for us.</p></article>';next.textContent="Read our story again ↺";next.onclick=()=>{index=0;render();};showLetterCutscene();}
+ else{scene.innerHTML='<div class="kicker">'+s.tag+'</div><h1>'+s.title+'</h1><div class="copy">'+s.body+'</div>';next.textContent="Continue the story →";next.onclick=advance;}
  progress.textContent=(index+1)+" / "+scenes.length;window.scrollTo({top:0,behavior:"smooth"});}
 function advance(){if(index<scenes.length-1){index++;render();}}
+function showLetterCutscene(){cutscene.classList.add("active");document.getElementById("openLetter").onclick=()=>{cutscene.classList.remove("active");document.getElementById("letterHeading").classList.add("revealed");document.getElementById("letterTitle").classList.add("revealed");document.getElementById("letterWrap").classList.add("revealed");};}
 next.addEventListener("click",()=>{});
 render();
-const musicPanel=document.getElementById("music"),musicToggle=document.getElementById("musicToggle");
-musicToggle.addEventListener("click",()=>{
- const minimized=musicPanel.classList.toggle("minimized");
- musicToggle.textContent=minimized?"♫ Music":"Hide music −";
- musicToggle.setAttribute("aria-expanded",String(!minimized));
-});
-const cutscene=document.getElementById("cutscene"),openLetter=document.getElementById("openLetter");
-let cutsceneTimer=null;
-function showLetterCutscene(){
- cutscene.classList.add("active");
- document.body.classList.add("cutscene-mode");
- const reveal=()=>{
-  cutscene.classList.remove("active");
-  document.body.classList.remove("cutscene-mode");
-  document.getElementById("letterHeading").classList.add("revealed");
-  document.getElementById("letterTitle").classList.add("revealed");
-  document.getElementById("letterWrap").classList.add("revealed");
- };
- openLetter.onclick=()=>{if(cutsceneTimer)clearTimeout(cutsceneTimer);reveal();};
-}
-const audio=document.getElementById("audio"),volume=document.getElementById("volume"),volumeLabel=document.getElementById("volumeLabel"),playBtn=document.getElementById("playBtn");
-audio.volume=.2;
-let resumeAfterMute=false;
-function updateVolume(){
- const level=Number(volume.value);
- audio.volume=level;
- volumeLabel.textContent=Math.round(level*100)+"% volume";
- if(level===0){
-  resumeAfterMute=!audio.paused;
-  audio.pause();
-  playBtn.textContent="Play music";
- }else if(resumeAfterMute){
-  resumeAfterMute=false;
-  audio.play().then(()=>playBtn.textContent="Pause music").catch(()=>playBtn.textContent="Play music");
- }
-}
-volume.addEventListener("input",updateVolume);
-playBtn.addEventListener("click",async()=>{
- if(audio.paused){
-  if(Number(volume.value)===0){volume.value=".2";updateVolume();}
-  try{await audio.play();playBtn.textContent="Pause music";}catch(e){playBtn.textContent="Tap to play";}
- }else{
-  audio.pause();
-  playBtn.textContent="Play music";
- }
-});
-audio.addEventListener("play",()=>{playBtn.textContent="Pause music";});
-audio.addEventListener("pause",()=>{playBtn.textContent="Play music";});
-
-// Keep the soundtrack tucked away until the reader chooses to begin.
-const startScreen=document.getElementById("startScreen"),startButton=document.getElementById("startButton");
-document.body.classList.add("start-screen-active");
-musicPanel.classList.add("minimized");
-musicToggle.textContent="♫ Music";
-musicToggle.setAttribute("aria-expanded","false");
-startButton.addEventListener("click",async()=>{
- startScreen.classList.add("dismissed");
- document.body.classList.remove("start-screen-active");
- musicPanel.classList.add("minimized");
- musicToggle.textContent="♫ Music";
- musicToggle.setAttribute("aria-expanded","false");
- try{
-  await audio.play();
-  playBtn.textContent="Pause music";
- }catch(e){
-  playBtn.textContent="Play music";
-  // Playback can fail if the owner has not uploaded the MP3 yet.
- }
-});
-</script>
-</body>
-</html>
+const musicPanel=document.getElementById("music"),musicToggle=document.getElementById("musicToggle"),audio=document.getElementById("audio"),volume=document.getElementById("volume"),volumeLabel=document.getElementById("volumeLabel"),playBtn=document.getElementById("playBtn"),fileInput=document.getElementById("fileInput"),spotifyUrl=document.getElementById("spotifyUrl"),spotifyFrame=document.getElementById("spotifyFrame");
+musicToggle.addEventListener("click",()=>{const minimized=musicPanel.classList.toggle("minimized");musicToggle.textContent=minimized?"♫ Music":"Hide music −";musicToggle.setAttribute("aria-expanded",String(!minimized));});
+audio.volume=.2;volume.addEventListener("input",()=>{audio.volume=Number(volume.value);volumeLabel.textContent=Math.round(audio.volume*100)+"% volume";});
+playBtn.addEventListener("click",async()=>{if(!audio.src||audio.src.endsWith("/"))return;if(audio.paused){if(Number(volume.value)===0){volume.value=".2";audio.volume=.2;volumeLabel.textContent="20% volume";}try{await audio.play();playBtn.textContent="Pause music";}catch(e){playBtn.textContent="Tap to play";}}else{audio.pause();playBtn.textContent="Play music";}});
+document.getElementById("uploadBtn").addEventListener("click",()=>fileInput.click());
+fileInput.addEventListener("change",()=>{const f=fileInput.files&&fileInput.files[0];if(!f)return;if(audio.dataset.objectUrl)URL.revokeObjectURL(audio.dataset.objectUrl);const u=URL.createObjectURL(f);audio.dataset.objectUrl=u;audio.src=u;audio.play().then(()=>playBtn.textContent="Pause music").catch(()=>playBtn.textContent="Play music");});
+function spotifyEmbed(raw){try{const u=new URL(raw.trim());if(u.hostname!=="open.spotify.com")return null;const p=u.pathname.split("/").filter(Boolean);if(p.length<2)return null;return "https://open.spotify.com/embed/"+p[0]+"/"+p[1]+"?utm_source=generator";}catch(e){return null;}}
+spotifyUrl.addEventListener("keydown",e=>{if(e.key!=="Enter")return;const url=spotifyEmbed(spotifyUrl.value);if(!url){spotifyUrl.setCustomValidity("Paste a valid Spotify link.");spotifyUrl.reportValidity();return;}spotifyUrl.setCustomValidity("");spotifyFrame.src=url;spotifyFrame.style.display="block";});
+const startScreen=document.getElementById("startScreen"),startButton=document.getElementById("startButton");document.body.classList.add("start-screen-active");musicPanel.classList.add("minimized");musicToggle.textContent="♫ Music";musicToggle.setAttribute("aria-expanded","false");
+startButton.addEventListener("click",async()=>{startScreen.classList.add("dismissed");document.body.classList.remove("start-screen-active");try{await audio.play();playBtn.textContent="Pause music";}catch(e){playBtn.textContent="Play music";}});
+</script></body></html>
